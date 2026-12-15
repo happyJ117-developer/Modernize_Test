@@ -1,0 +1,79 @@
+{
+  "items": [
+    {
+      "id": 3,
+      "meta": {
+        "detail_url": "http://127.0.0.1:8000/api/v2/pages/3/",
+        "first_published_at": "2019-02-10T11:34:11.560000Z",
+        "html_url": "http://127.0.0.1:8000/breads/",
+        "locale": "en",
+        "slug": "breads",
+        "type": "breads.BreadsIndexPage"
+      },
+      "title": "Breads"
+    },
+    {
+      "id": 63,
+      "meta": {
+        "detail_url": "http://127.0.0.1:8000/api/v2/pages/63/",
+        "first_published_at": "2019-02-10T16:39:04.527000Z",
+        "html_url": "http://127.0.0.1:8000/locations/",
+        "locale": "en",
+        "slug": "locations",
+        "type": "locations.LocationsIndexPage"
+      },
+      "title": "Locations"
+    },
+    {
+      "id": 61,
+      "meta": {
+        "detail_url": "http://127.0.0.1:8000/api/v2/pages/61/",
+        "first_published_at": "2019-02-10T16:25:47.179000Z",
+        "html_url": "http://127.0.0.1:8000/blog/",
+        "locale": "en",
+        "slug": "blog",
+        "type": "blog.BlogIndexPage"
+      },
+      "title": "Blog"
+    },
+    {
+      "id": 70,
+      "meta": {
+        "detail_url": "http://127.0.0.1:8000/api/v2/pages/70/",
+        "first_published_at": "2019-02-17T07:51:47.230000Z",
+        "html_url": "http://127.0.0.1:8000/gallery/",
+        "locale": "en",
+        "slug": "gallery",
+        "type": "base.GalleryPage"
+      },
+      "title": "Gallery"
+    },
+    {
+      "id": 69,
+      "meta": {
+        "detail_url": "http://127.0.0.1:8000/api/v2/pages/69/",
+        "first_published_at": "2019-02-15T16:55:56.085000Z",
+        "html_url": "http://127.0.0.1:8000/contact-us/",
+        "locale": "en",
+        "slug": "contact-us",
+        "type": "base.FormPage"
+      },
+      "title": "Contact Us"
+    },
+    {
+      "id": 76,
+      "meta": {
+        "detail_url": "http://127.0.0.1:8000/api/v2/pages/76/",
+        "first_published_at": "2019-03-17T07:03:16.637000Z",
+        "html_url": "http://127.0.0.1:8000/about/",
+        "locale": "en",
+        "slug": "about",
+        "type": "base.StandardPage"
+      },
+      "title": "About"
+    }
+  ],
+  "meta": {
+    "total_count": 6
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "items": [
+    {
+      "height": 282,
+      "id": 8,
+      "meta": {
+        "detail_url": "http://127.0.0.1:8000/api/v2/images/8/",
+        "download_url": "/media/original_images/roberta_johnson.jpeg",
+        "tags": [],
+        "type": "wagtailimages.Image"
+      },
+      "title": "Roberta Johnson",
+      "width": 300
+    },
+    {
+      "height": 831,
+      "id": 9,
+      "meta": {
+        "detail_url": "http://127.0.0.1:8000/api/v2/images/9/",
+        "download_url": "/media/original_images/breads1.jpg",
+        "tags": [],
+        "type": "wagtailimages.Image"
+      },
+      "title": "Breads 1",
+      "width": 1080
+    },
+    {
+      "height": 1151,
+      "id": 10,
+      "meta": {
+        "detail_url": "http://127.0.0.1:8000/api/v2/images/10/",
+        "download_url": "/media/original_images/breads2.jpg",
+        "tags": [],
+        "type": "wagtailimages.Image"
+      },
+      "title": "Breads 2",
+      "width": 1080
+    },
+    {
+      "height": 1080,
+      "id": 11,
+      "meta": {
+        "detail_url": "http://127.0.0.1:8000/api/v2/images/11/",
+        "download_url": "/media/original_images/breads3.jpg",
+        "tags": [],
+        "type": "wagtailimages.Image"
+      },
+      "title": "Breads 3",
+      "width": 1080
+    },
+    {
+      "height": 1240,
+      "id": 12,
+      "meta": {
+        "detail_url": "http://127.0.0.1:8000/api/v2/images/12/",
+        "download_url": "/media/original_images/breads4.jpg",
+        "tags": [],
+        "type": "wagtailimages.Image"
+      },
+      "title": "Breads 4",
+      "width": 1080
+    }
+  ],
+  "meta": {
+    "total_count": 37
+  }
+}

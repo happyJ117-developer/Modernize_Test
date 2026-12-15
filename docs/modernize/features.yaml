@@ -25,7 +25,7 @@ features:
     sources: [bakerydemo/base/models.py, bakerydemo/templates/base/home_page.html, bakerydemo/base/blocks.py]
     types: [FUNC]
   - id: F-HOME-003
-    title: 홈 추천 섹션 3개 — 섹션 1·2는 하위 항목 최대 3개, 섹션 3은 최대 6개
+    title: 홈 추천 섹션 3개 — Breads(4개), Locations(3개), Blog(6개)의 항목 제목·링크·그림
     domain: HOME
     status: active
     urls: [/]
@@ -70,13 +70,13 @@ features:
     sources: [bakerydemo/templates/includes/header.html, bakerydemo/templates/search/search_box.html]
     types: [FUNC, E2E]
   - id: F-NAV-006
-    title: 사이드 메뉴·목차 메뉴 (쓰이는 화면은 S1에서 확인)
+    title: 사이드 메뉴·목차 메뉴 (유저 화면에서 쓰이지 않음)
     domain: NAV
-    status: active
+    status: retired
     urls: []
     sources: [bakerydemo/base/templatetags/navigation_tags.py, bakerydemo/templates/tags/sidebar_menu.html, bakerydemo/templates/tags/table_of_contents_menu.html]
-    types: [FUNC]
-    note: 템플릿 태그는 있으나 실제로 렌더링되는 화면이 없을 수 있다. S1에서 확인 후 없으면 사람에게 물어 retired 여부를 정한다
+    types: []
+    status_note: "2026-12-15 retired — S1 탐색에서 유저 화면 12종 어디에도 sidebar-nav가 렌더링되지 않음을 확인(결정 기록 참조)"
 
   # ── BREAD ────────────────────────────────────────────
   - id: F-BREAD-001
@@ -184,7 +184,7 @@ features:
     sources: [bakerydemo/search/views.py, bakerydemo/templates/search/search_results.html]
     types: [FUNC]
   - id: F-SEARCH-003
-    title: 검색 결과 쪽 나누기 — 한 쪽에 10개, 잘못된 쪽 번호는 1쪽/마지막 쪽으로
+    title: 검색 결과 쪽 나누기 — 한 쪽에 10개, 잘못된 쪽 번호는 1쪽/마지막 쪽으로 (기준 데이터의 검색 결과는 최대 8개라 2쪽은 생기지 않는다)
     domain: SEARCH
     status: active
     urls: ["/search/?q=bread&page=2", "/search/?q=bread&page=x"]
@@ -217,10 +217,10 @@ features:
 
   # ── ERROR ────────────────────────────────────────────
   - id: F-ERROR-001
-    title: 없는 주소 — 404 상태와 사이트 디자인의 404 화면
+    title: 없는 주소 — 404 상태. 사이트 디자인의 404 화면은 /test404/ 에서 보인다(dev 설정은 DEBUG=True라 실제 404는 Django 디버그 화면)
     domain: ERROR
     status: active
-    urls: [/no-such-page/]
+    urls: [/no-such-page/, /test404/]
     sources: [bakerydemo/templates/404.html, bakerydemo/urls.py]
     types: [FUNC]
 

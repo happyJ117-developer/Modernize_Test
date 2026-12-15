@@ -26,3 +26,4 @@ node_modules/
 .claude/settings.local.json
 .ruff_cache/
 .pytest_cache/
+tests/.artifacts/
