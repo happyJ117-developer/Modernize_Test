@@ -49,7 +49,11 @@ def pytest_collection_modifyitems(config, items):
         (keep if not wanted or features & wanted else drop).append(item)
     if drop:
         config.hook.pytest_deselected(items=drop)
-        items[:] = keep
+    # DB를 쓰는 테스트(FUNC·INT)를 먼저, 브라우저 테스트(E2E·VIS)를 뒤에 돌린다.
+    # Playwright가 세션 동안 이벤트 루프를 남겨 두어, 그 뒤의 DB 접근을 Django가 SynchronousOnlyOperation으로 막기 때문이다.
+    order = {"func": 0, "int": 1, "e2e": 2, "vis": 3}
+    keep.sort(key=lambda it: order.get(Path(str(it.fspath)).resolve().relative_to(TESTS).parts[0], 9))
+    items[:] = keep
 
 
 @pytest.fixture(scope="session")

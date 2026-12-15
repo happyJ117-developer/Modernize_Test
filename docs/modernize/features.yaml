@@ -39,7 +39,7 @@ features:
     status: active
     urls: [/]
     sources: [bakerydemo/base/templatetags/navigation_tags.py, bakerydemo/templates/includes/header.html, bakerydemo/templates/tags/top_menu*.html]
-    types: [FUNC, VIS]
+    types: [FUNC, E2E]
   - id: F-NAV-002
     title: 좁은 창의 ☰ 메뉴 — 처음엔 접혀 있고, 누르면 펼쳐지고, 다시 누르면 접힌다
     domain: NAV
@@ -93,7 +93,7 @@ features:
     status: active
     urls: [/breads/anadama-bread/]
     sources: [bakerydemo/breads/models.py, bakerydemo/templates/breads/bread_page.html]
-    types: [FUNC]
+    types: [FUNC, VIS]
 
   # ── LOC ──────────────────────────────────────────────
   - id: F-LOC-001
@@ -102,7 +102,7 @@ features:
     status: active
     urls: [/locations/]
     sources: [bakerydemo/locations/models.py, bakerydemo/templates/locations/locations_index_page.html]
-    types: [FUNC]
+    types: [FUNC, VIS]
   - id: F-LOC-002
     title: 매장 상세 — 주소, 영업시간 표, 지도(Google Maps 스크립트)
     domain: LOC
@@ -134,7 +134,7 @@ features:
     status: active
     urls: [/blog/wild-yeast/]
     sources: [bakerydemo/blog/models.py, bakerydemo/templates/blog/blog_page.html, bakerydemo/base/blocks.py]
-    types: [FUNC]
+    types: [FUNC, VIS]
   - id: F-BLOG-003
     title: 태그 보관함 — /blog/tags/{slug}/ 는 그 태그 글만, 없는 태그는 안내 메시지와 함께 /blog/ 로 되돌림, /blog/tags/ 도 /blog/ 로
     domain: BLOG
@@ -159,7 +159,7 @@ features:
     status: active
     urls: [/about/]
     sources: [bakerydemo/base/models.py, bakerydemo/templates/base/standard_page.html]
-    types: [FUNC]
+    types: [FUNC, VIS]
   - id: F-PAGE-002
     title: 본문 블록 렌더링 — 제목·문단·그림(캡션·출처)·인용·임베드
     domain: PAGE
@@ -175,7 +175,7 @@ features:
     status: active
     urls: ["/search/?q=bread"]
     sources: [bakerydemo/search/views.py, bakerydemo/templates/search/search_results.html, bakerydemo/*/models.py, bakerydemo/settings/base.py]
-    types: [FUNC]
+    types: [FUNC, VIS]
   - id: F-SEARCH-002
     title: 검색어 없음·결과 없음 화면
     domain: SEARCH
@@ -198,7 +198,7 @@ features:
     status: active
     urls: [/contact-us/]
     sources: [bakerydemo/base/models.py, bakerydemo/templates/base/form_page.html]
-    types: [FUNC]
+    types: [FUNC, VIS]
   - id: F-CONTACT-002
     title: 문의 보내기 — 올바른 입력이면 감사 페이지가 나오고, 제출 기록이 남고, 메일이 나간다
     domain: CONTACT
@@ -222,7 +222,7 @@ features:
     status: active
     urls: [/no-such-page/, /test404/]
     sources: [bakerydemo/templates/404.html, bakerydemo/urls.py]
-    types: [FUNC]
+    types: [FUNC, VIS]
 
   # ── SEO ──────────────────────────────────────────────
   - id: F-SEO-001
