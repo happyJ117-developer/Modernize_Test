@@ -1,18 +1,6 @@
 {
   "items": [
     {
-      "id": 39,
-      "meta": {
-        "detail_url": "http://127.0.0.1:8000/api/v2/pages/39/",
-        "first_published_at": "2019-02-10T13:00:22.127000Z",
-        "html_url": "http://127.0.0.1:8000/breads/bagel/",
-        "locale": "en",
-        "slug": "bagel",
-        "type": "breads.BreadPage"
-      },
-      "title": "Bagel"
-    },
-    {
       "id": 57,
       "meta": {
         "detail_url": "http://127.0.0.1:8000/api/v2/pages/57/",
@@ -74,6 +62,6 @@
     }
   ],
   "meta": {
-    "total_count": 6
+    "total_count": 5
   }
 }

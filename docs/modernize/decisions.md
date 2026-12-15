@@ -17,3 +17,4 @@
 - 2026-12-15 · 테스트 실행 순서 FUNC→INT→E2E→VIS 고정 · Playwright가 남기는 이벤트 루프 때문에 뒤따르는 DB 테스트가 SynchronousOnlyOperation으로 막혔다 · 에이전트
 - 2026-12-15 · S3는 "한 번에"가 아니라 LTS 계단 + Django·Python 분리(C안)로 간다. 막힌 계단만 기능 릴리스 하나씩 · Wagtail 공식 Upgrading 문서 권고 · 사람 승인
 - 2026-12-15 · MCP는 Playwright MCP만 쓴다(Context7·django-ai-boost 미설치). 근거 문서는 AGENTS.md §10의 공식 URL · reference-guide.md §8 · 사람 승인
+- 2026-12-15 · step-1에서 검색 기대값 5건(T-SEARCH-001-FUNC-001·005, T-SEARCH-001-VIS-001·002, T-API-003-INT-005)에서 Bagel을 뺐다 · 레거시 2.16 SQLite 검색이 종류를 구분하지 않아 그림 39 'Rye Bread'가 페이지 39 Bagel로 잘못 나왔다(버그). 4.1은 바르게 낸다. 이 5건은 이제 레거시에서 실패하는 것이 맞다 · 사람 승인(A안)

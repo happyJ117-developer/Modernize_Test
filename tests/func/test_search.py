@@ -10,7 +10,7 @@ def result_titles(res):
 
 @pytest.mark.feature("F-SEARCH-001")
 @pytest.mark.parametrize("query, expected", [
-    pytest.param("bread", ["Bread Bagel", "Bread Black bread", "Blog post: Bread and Circuses",
+    pytest.param("bread", ["Bread Black bread", "Blog post: Bread and Circuses",
                            "Blog post: The Great Icelandic Baking Show", "Blog post: The Joy of (Baking) Soda",
                            "Blog post: The Greatest Thing Since Sliced Bread"], id="T-SEARCH-001-FUNC-001"),
     pytest.param("Iceland", ["Location: Hof", "Location: Reykjavik", "Location: Vik", "Location: Selfoss",
@@ -30,7 +30,7 @@ def test_search_results(site_client, query, expected):
 
 @pytest.mark.feature("F-SEARCH-001")
 @pytest.mark.parametrize("query, expected_hrefs", [
-    pytest.param("bread", ["/breads/bagel/", "/breads/black-bread/", "/blog/bread-circuses/", "/blog/icelandic-baking/",
+    pytest.param("bread", ["/breads/black-bread/", "/blog/bread-circuses/", "/blog/icelandic-baking/",
                            "/blog/joy-baking-soda/", "/blog/sliced-bread/"], id="T-SEARCH-001-FUNC-005"),
 ])
 def test_search_result_links(site_client, query, expected_hrefs):
