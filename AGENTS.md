@@ -79,7 +79,7 @@ Wagtail 공식 예제 빵집 사이트 **The Wagtail Bakery** (원본 bakerydemo
 | 외부 연동 API 응답과 DB 데이터가 그대로다 | 같은 테스트, 페이지와 이미지의 수 |
 | 기준점과 올린 결과가 커밋되어 있다 | `git log` · `git status` |
 
-## 2. 작업 단계 — 기능을 먼저 고정하고 한 번에 올린다
+## 2. 작업 단계 — 기능을 먼저 고정하고 LTS 계단으로 올린다
 
 각 단계는 **들어가는 조건 → 할 일 → 나오는 조건**으로 진행한다. 나오는 조건을 실제 실행 출력으로 보이지 못하면 다음 단계로 가지 않는다.
 
@@ -88,10 +88,24 @@ Wagtail 공식 예제 빵집 사이트 **The Wagtail Bakery** (원본 bakerydemo
 | **S0 준비** | 기능 명세 체크리스트(`docs/modernize/features.yaml`)와 용어 사전 작성. 테스트 도구 선택·설치 계획을 사람에게 확인 | 기능 ID 목록을 사람이 승인 |
 | **S1 기능 고정** | 지금 `.venv`에서, **앱 코드를 바꾸지 않고** §4 표준대로 테스트 작성. 기대값은 지금 사이트가 실제로 내는 결과. 기준 스크린샷(넓은·좁은 창)과 데이터 수 기록. 하네스(§5) 구축 | 레거시에서 전체 테스트 통과, 하네스 검사 통과, 모든 활성 기능 ID에 테스트 ≥1 |
 | **S2 기준점** | 테스트·기준값 커밋, 태그 `baseline-tests`. DB를 `bakerydemodb.baseline-2022`로 복사 | `git status` 깨끗함, 복사본 존재·크기 일치 |
-| **S3 한 번에 올리기** | 새 가상환경 `.venv-target`(Python 3.12.16 + Wagtail 8.1 + Django 6)에서 테스트가 모두 통과할 때까지 **앱 코드만** 고친다. 프런트 JS 걷어내고 같은 동작으로 다시 만든다. 영향 범위 테스트만 선별 실행(§5.3) | 선별 테스트 통과 |
+| **S3 계단 올리기** | 아래 계단표대로 한 계단씩 올린다. 계단마다 새 가상환경에서 **앱 코드만** 고쳐 테스트를 통과시킨다. 프런트 JS는 마지막 계단 뒤에 걷어내고 같은 동작으로 다시 만든다 | 계단마다: 전체 회귀 통과 + `db_summary.py` 기준값과 같음 + 계단 커밋·태그 `step-N` |
 | **S4 최종 회귀** | 전체 회귀 테스트, 화면 비교, 데이터 수 비교, 완료 조건 4개 확인 | §1.4 넷 모두 참, 결과 커밋 |
 
-- S3에서 막히면(같은 실패를 3번 고쳐도 안 풀림) S2 기준점으로 돌아가 판을 나눠 올리는 안을 **사람에게 제안**한다. 예: LTS 계단 2.16 → 4.1 → 5.2 → 6.x → 7.x → 8.1
+### 2.1 S3 계단표 (결정 2026-12-15, 근거: 공식 Upgrading 문서 — §10)
+공식 권고는 "기능 릴리스 하나씩"과 "Django·Python은 Wagtail과 따로"다. 이 프로젝트는 판에 무관한 테스트·하네스가 있으므로 LTS 계단으로 줄이고, **막힌 계단만 기능 릴리스 하나씩**으로 나눈다.
+
+| 계단 | Wagtail | Django | Python | 미리 알려진 위험 (해당 릴리스 노트 「Upgrade considerations」에서 확인) |
+|---|---|---|---|---|
+| step-1 | 2.16 → 4.1 LTS | 4.0 → 4.1 | 3.10 | 3.0 모듈 경로 변경(`wagtail updatemodulepaths`) · 그 밖은 3.0·4.0·4.1 노트에서 확인 |
+| step-2 | → 5.2 LTS | → 4.2 | 3.10 | Pillow 묶임이 풀리는지 5.x 노트에서 확인 필요(Python 3.12에는 Pillow 10 이상이 필요) |
+| step-3 | 그대로 | 그대로 | → 3.12 | Python만 바꾼다 |
+| step-4 | → 6.3 LTS | → 5.2 | 3.12 | 6.0 ModelAdmin 제거 → import 실패 시 사이트 전체가 안 뜸, `wagtailfontawesome` 대체 |
+| step-5 | → 7.0 LTS → 7.4 LTS | 5.2 | 3.12 | 7.x 폐기 항목 |
+| step-6 | → 8.1 | → 6.0 | 3.12 | 8.0 폐기 기능 제거, 8.1 sitemap에 모든 언어 페이지(F-SEO-001), API v2는 8.1까지 그대로(8.2부터 경고) |
+
+- 계단마다 순서: ① 대상 판의 릴리스 노트를 지난 판부터 모두 읽는다 ② 지금 판에서 `python -Wa -m pytest`로 폐기 경고를 먼저 없앤다 ③ 판을 올린다 ④ `migrate` 후 `db_summary.py`로 실제 DB 복사본을 비교한다 ⑤ 전체 회귀 ⑥ 보고(§3.1).
+- 계단마다 원본 `wagtail/bakerydemo`의 해당 판 태그와 비교해 원본이 바꾼 곳을 참고할 수 있다(참고일 뿐, 범위 밖 기능은 들이지 않는다).
+- 한 계단에서 같은 실패를 3번 고쳐도 안 풀리면 멈추고, 그 계단을 기능 릴리스 하나씩으로 나누는 안을 **사람에게 제안**한다.
 - **테스트와 기대값은 S3·S4에서 고치지 않는다.** 테스트가 틀렸다고 판단되면 근거와 함께 보고하고 사람의 결정을 기다린다.
 
 ## 3. 보고 체계와 문서 작성 체계
@@ -189,7 +203,7 @@ def test_bread_list_shows(site_client, path, expected_title, expected_status):
 - 테스트는 `@pytest.mark.feature("F-…")`로 대상 기능을 적는다. 여러 기능을 검증하면 마커를 여러 개 단다.
 - 다대다 매핑은 하네스가 `docs/modernize/traceability.csv`(`test_id, feature_id, file`)로 **생성**한다. 손으로 고치지 않는다.
 - **선별 실행**: `git diff --name-only` → `sources`가 겹치는 기능 → 그 기능의 테스트만 실행. 판단이 안 되는 변경(설정·의존성·`base.html`·공통 정적 파일)은 전체를 돌린다.
-- **전체 회귀**는 S1 끝, S2 커밋 전, S4에서만 돌린다.
+- **전체 회귀**는 S1 끝, S2 커밋 전, S3 계단마다 끝에서, S4에서 돌린다. 계단 안에서 고치는 동안은 선별 실행을 먼저 쓴다.
 
 ### 5.4 하네스 (`tests/harness/`) — 자동 검증
 아래 중 하나라도 걸리면 실패로 끝난다. 테스트 실행 전에 매번 돌린다.
@@ -306,3 +320,24 @@ DB 복사본 `bakerydemodb.baseline-2022`는 **지금 무시되지 않는다** �
 | S1 | 기능 고정 테스트 작성 | (미정) | — |
 | S3 | 목표 판으로 올리기 · 앱 코드 수정 | (미정) | — |
 | S3·S4 | 바뀐 코드 리뷰 | (미정) | — |
+
+## 10. 단계별 참조 문서와 MCP
+
+**판단의 기준은 아래 공식 문서다.** 기억이나 블로그·커뮤니티 글로 판을 정하거나 고치지 않는다. 문서와 이 파일이 충돌하면 §8.1대로 사람에게 묻는다. 근거와 추천 이유의 원문: `docs/modernize/reference-guide.md`.
+
+| 단계 | 참조 (공식) | 무엇을 근거로 삼나 |
+|---|---|---|
+| 체크리스트 (S0) | [Wagtail 2.16 문서](https://docs.wagtail.org/en/v2.16/) | **지금 판**의 페이지·라우팅·폼·검색 동작 — 체크리스트 범위의 기준 |
+| 테스트 기준 (S1) | [Django Testing tools 4.0](https://docs.djangoproject.com/en/4.0/topics/testing/tools/) · [pytest-django Database access](https://pytest-django.readthedocs.io/en/stable/database.html) · [pytest parametrize](https://docs.pytest.org/en/stable/how-to/parametrize.html) | 관측 가능한 결과만 검증, 기준 데이터 한 번 싣기, 사례 = 데이터 한 줄 |
+| 테스트 구축 (S1) | [Playwright Python Locators](https://playwright.dev/python/docs/locators) · [Assertions](https://playwright.dev/python/docs/test-assertions) · [Pytest plugin](https://playwright.dev/python/docs/test-runners) | role·label·text로 찾기(JS가 바뀌어도 같은 이름) |
+| 매핑 (S1) | [Wagtail 2.16 Page models](https://docs.wagtail.org/en/v2.16/topics/pages.html) · [Django URL dispatcher](https://docs.djangoproject.com/en/4.0/topics/http/urls/) · [wagtail/bakerydemo 태그](https://github.com/wagtail/bakerydemo/tags) | URL → 코드 경로(`features.yaml` `sources`), 판별 원본 변경 |
+| 하네스 (S1) | [pytest 훅·플러그인](https://docs.pytest.org/en/stable/how-to/writing_plugins.html) · [pip-audit](https://pypi.org/project/pip-audit/) | 수집·선별 실행, 보안 취약점 수 확인 |
+| **계단 올리기 (S3)** | [Upgrading Wagtail · 호환표](https://docs.wagtail.org/en/stable/releases/upgrading.html) · [릴리스 노트 목록](https://docs.wagtail.org/en/stable/releases/index.html) · [3.0](https://docs.wagtail.org/en/stable/releases/3.0.html) · [6.0](https://docs.wagtail.org/en/stable/releases/6.0.html) · [8.1](https://docs.wagtail.org/en/v8.1/releases/8.1.html) · [How to upgrade Django](https://docs.djangoproject.com/en/6.0/howto/upgrade-version/) · [Django 6.0 release notes](https://docs.djangoproject.com/en/6.0/releases/6.0/) · [Django deprecation timeline](https://docs.djangoproject.com/en/dev/internals/deprecation/) · [wagtail-modeladmin 이전](https://wagtail-modeladmin.readthedocs.io/en/stable/migrating.html) | 계단마다 「Upgrade considerations」가 수정 목록이다. 판 조합은 호환표만 믿는다 |
+| 코드 리뷰 (S3·S4) | [Wagtail 8.1 Upgrade considerations](https://docs.wagtail.org/en/v8.1/releases/8.1.html) · [Django deprecation timeline](https://docs.djangoproject.com/en/dev/internals/deprecation/) · [Wagtail API v3](https://docs.wagtail.org/en/latest/advanced_topics/api/v3/index.html) · [Django security](https://docs.djangoproject.com/en/6.0/topics/security/) | 목표 판에서 남은 폐기 경고 = 다음 판에서 깨질 곳. API v2는 8.2 경고·9.0 제거 → 다음 계획으로 기록 |
+
+### 10.1 MCP
+| MCP | 쓰는 곳 | 규칙 |
+|---|---|---|
+| Playwright MCP (연결됨) | 체크리스트 탐색, 화면 확인, 리뷰 | 탐색용이다. 근거는 저장소의 테스트와 그 출력으로만 남긴다 |
+
+다른 MCP(Context7, django-ai-boost 등)는 쓰지 않는다(결정 2026-12-15). 필요해 보이면 먼저 묻는다.
