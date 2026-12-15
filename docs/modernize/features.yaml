@@ -1,0 +1,294 @@
+# 기능 명세 체크리스트 = 기능 ID 대장 (유일한 원본). 규칙: AGENTS.md §5
+# - id: F-{DOMAIN}-{NNN}. 한 번 준 ID는 바꾸지 않는다. 지울 때는 status: retired 로 남기고 다시 쓰지 않는다.
+# - sources: 이 기능이 기대는 소스 경로(글롭, 저장소 루트 기준). 선별 실행에 쓴다.
+# - urls: 관측 지점(화면 경로 또는 API 경로).
+# - types: 이 기능에 둘 테스트 유형 (FUNC / INT / E2E / VIS).
+# - note: 레거시에서 관찰한 사실, S1에서 확인할 점.
+# 기준 데이터: load_initial_data 직후 DB — 페이지 31(전부 live), 이미지 37, 문서 0, Site 127.0.0.1:8000 (2026-12-15 확인)
+
+version: 1
+features:
+
+  # ── HOME ─────────────────────────────────────────────
+  - id: F-HOME-001
+    title: 홈 히어로 — 배경 그림, 소개 문구, CTA 버튼과 그 링크
+    domain: HOME
+    status: active
+    urls: [/]
+    sources: [bakerydemo/base/models.py, bakerydemo/templates/base/home_page.html, bakerydemo/templates/base/include/header-hero.html]
+    types: [FUNC, VIS]
+  - id: F-HOME-002
+    title: 홈 프로모 영역과 본문 블록
+    domain: HOME
+    status: active
+    urls: [/]
+    sources: [bakerydemo/base/models.py, bakerydemo/templates/base/home_page.html, bakerydemo/base/blocks.py]
+    types: [FUNC]
+  - id: F-HOME-003
+    title: 홈 추천 섹션 3개 — 섹션 1·2는 하위 항목 최대 3개, 섹션 3은 최대 6개
+    domain: HOME
+    status: active
+    urls: [/]
+    sources: [bakerydemo/base/models.py, bakerydemo/templates/base/home_page.html, bakerydemo/*/models.py]
+    types: [FUNC]
+
+  # ── NAV (모든 화면에 공통) ────────────────────────────
+  - id: F-NAV-001
+    title: 상단 메뉴 — 메뉴에 표시로 정한 페이지(Breads, Locations, Blog, Gallery, Contact Us, About)와 하위 항목
+    domain: NAV
+    status: active
+    urls: [/]
+    sources: [bakerydemo/base/templatetags/navigation_tags.py, bakerydemo/templates/includes/header.html, bakerydemo/templates/tags/top_menu*.html]
+    types: [FUNC, VIS]
+  - id: F-NAV-002
+    title: 좁은 창의 ☰ 메뉴 — 처음엔 접혀 있고, 누르면 펼쳐지고, 다시 누르면 접힌다
+    domain: NAV
+    status: active
+    urls: [/]
+    sources: [bakerydemo/templates/includes/header.html, bakerydemo/templates/base.html, bakerydemo/static/js/**, bakerydemo/static/css/**]
+    types: [E2E, VIS]
+    note: 레거시는 jQuery 1.12.4 + bootstrap.js 3.3.7의 collapse로 동작. S3에서 JS를 바꿔도 이 동작은 같아야 한다
+  - id: F-NAV-003
+    title: 빵부스러기(breadcrumbs) — 홈에서 현재 페이지까지의 경로
+    domain: NAV
+    status: active
+    urls: [/breads/anadama-bread/]
+    sources: [bakerydemo/base/templatetags/navigation_tags.py, bakerydemo/templates/tags/breadcrumbs.html]
+    types: [FUNC]
+  - id: F-NAV-004
+    title: 푸터 — 푸터 문구(FooterText)와 링크
+    domain: NAV
+    status: active
+    urls: [/]
+    sources: [bakerydemo/base/models.py, bakerydemo/base/templatetags/navigation_tags.py, bakerydemo/templates/includes/footer.html, bakerydemo/templates/base/include/footer_text.html]
+    types: [FUNC]
+  - id: F-NAV-005
+    title: 머리말의 검색 상자 — 입력 후 보내면 /search/?q= 로 간다
+    domain: NAV
+    status: active
+    urls: [/]
+    sources: [bakerydemo/templates/includes/header.html, bakerydemo/templates/search/search_box.html]
+    types: [FUNC, E2E]
+  - id: F-NAV-006
+    title: 사이드 메뉴·목차 메뉴 (쓰이는 화면은 S1에서 확인)
+    domain: NAV
+    status: active
+    urls: []
+    sources: [bakerydemo/base/templatetags/navigation_tags.py, bakerydemo/templates/tags/sidebar_menu.html, bakerydemo/templates/tags/table_of_contents_menu.html]
+    types: [FUNC]
+    note: 템플릿 태그는 있으나 실제로 렌더링되는 화면이 없을 수 있다. S1에서 확인 후 없으면 사람에게 물어 retired 여부를 정한다
+
+  # ── BREAD ────────────────────────────────────────────
+  - id: F-BREAD-001
+    title: 빵 목록 — 최근 발행 순, 한 쪽에 12개, Origin·Type 표시, 잘못된 쪽 번호는 1쪽/마지막 쪽으로
+    domain: BREAD
+    status: active
+    urls: [/breads/, "/breads/?page=2", "/breads/?page=x"]
+    sources: [bakerydemo/breads/models.py, bakerydemo/templates/breads/breads_index_page.html, bakerydemo/templates/includes/pagination.html]
+    types: [FUNC, VIS]
+    note: 빵은 11개라 기본 데이터로는 한 쪽뿐이다
+  - id: F-BREAD-002
+    title: 빵 상세 — 제목, 그림, 원산지, 종류, 재료 목록, 본문
+    domain: BREAD
+    status: active
+    urls: [/breads/anadama-bread/]
+    sources: [bakerydemo/breads/models.py, bakerydemo/templates/breads/bread_page.html]
+    types: [FUNC]
+
+  # ── LOC ──────────────────────────────────────────────
+  - id: F-LOC-001
+    title: 매장 목록 — 이름 순, 각 매장의 지도 링크(google.com/maps/?q=위경도)
+    domain: LOC
+    status: active
+    urls: [/locations/]
+    sources: [bakerydemo/locations/models.py, bakerydemo/templates/locations/locations_index_page.html]
+    types: [FUNC]
+  - id: F-LOC-002
+    title: 매장 상세 — 주소, 영업시간 표, 지도(Google Maps 스크립트)
+    domain: LOC
+    status: active
+    urls: [/locations/reykjavik/]
+    sources: [bakerydemo/locations/models.py, bakerydemo/templates/locations/location_page.html]
+    types: [FUNC]
+    note: 지도는 외부 스크립트라 테스트는 스크립트 태그·위경도 값까지만 본다(네트워크 호출은 하지 않는다)
+  - id: F-LOC-003
+    title: 매장 상세의 「지금 영업 중/닫힘」 표시 — 현재 요일·시각과 영업시간 비교
+    domain: LOC
+    status: active
+    urls: [/locations/reykjavik/]
+    sources: [bakerydemo/locations/models.py, bakerydemo/templates/locations/location_page.html]
+    types: [FUNC]
+    note: 현재 시각에 따라 결과가 바뀐다 → 테스트는 시각을 고정해야 한다(방법은 S1에서 사람에게 확인)
+
+  # ── BLOG ─────────────────────────────────────────────
+  - id: F-BLOG-001
+    title: 블로그 목록 — 발행일 최신 순, 각 글의 작가
+    domain: BLOG
+    status: active
+    urls: [/blog/]
+    sources: [bakerydemo/blog/models.py, bakerydemo/templates/blog/blog_index_page.html]
+    types: [FUNC, VIS]
+  - id: F-BLOG-002
+    title: 블로그 상세 — 제목, 부제, 작가, 발행일, 태그 링크, 본문
+    domain: BLOG
+    status: active
+    urls: [/blog/wild-yeast/]
+    sources: [bakerydemo/blog/models.py, bakerydemo/templates/blog/blog_page.html, bakerydemo/base/blocks.py]
+    types: [FUNC]
+  - id: F-BLOG-003
+    title: 태그 보관함 — /blog/tags/{slug}/ 는 그 태그 글만, 없는 태그는 안내 메시지와 함께 /blog/ 로 되돌림, /blog/tags/ 도 /blog/ 로
+    domain: BLOG
+    status: active
+    urls: [/blog/tags/, "/blog/tags/{slug}/", /blog/tags/no-such-tag/]
+    sources: [bakerydemo/blog/models.py, bakerydemo/templates/blog/blog_index_page.html, bakerydemo/templates/includes/messages.html]
+    types: [FUNC]
+
+  # ── GALLERY ──────────────────────────────────────────
+  - id: F-GALLERY-001
+    title: 갤러리 — 지정한 컬렉션의 그림 목록
+    domain: GALLERY
+    status: active
+    urls: [/gallery/]
+    sources: [bakerydemo/base/models.py, bakerydemo/base/templatetags/gallery_tags.py, bakerydemo/templates/base/gallery_page.html, bakerydemo/templates/tags/gallery.html]
+    types: [FUNC, VIS]
+
+  # ── PAGE ─────────────────────────────────────────────
+  - id: F-PAGE-001
+    title: 일반 페이지(About) — 제목, 소개, 그림, 본문
+    domain: PAGE
+    status: active
+    urls: [/about/]
+    sources: [bakerydemo/base/models.py, bakerydemo/templates/base/standard_page.html]
+    types: [FUNC]
+  - id: F-PAGE-002
+    title: 본문 블록 렌더링 — 제목·문단·그림(캡션·출처)·인용·임베드
+    domain: PAGE
+    status: active
+    urls: [/about/, /blog/wild-yeast/]
+    sources: [bakerydemo/base/blocks.py, bakerydemo/templates/blocks/*.html]
+    types: [FUNC]
+
+  # ── SEARCH ───────────────────────────────────────────
+  - id: F-SEARCH-001
+    title: 검색 결과 — 빵·매장·블로그 페이지만 찾는다(DB 검색 백엔드)
+    domain: SEARCH
+    status: active
+    urls: ["/search/?q=bread"]
+    sources: [bakerydemo/search/views.py, bakerydemo/templates/search/search_results.html, bakerydemo/*/models.py, bakerydemo/settings/base.py]
+    types: [FUNC]
+  - id: F-SEARCH-002
+    title: 검색어 없음·결과 없음 화면
+    domain: SEARCH
+    status: active
+    urls: [/search/, "/search/?q=zzzzzz"]
+    sources: [bakerydemo/search/views.py, bakerydemo/templates/search/search_results.html]
+    types: [FUNC]
+  - id: F-SEARCH-003
+    title: 검색 결과 쪽 나누기 — 한 쪽에 10개, 잘못된 쪽 번호는 1쪽/마지막 쪽으로
+    domain: SEARCH
+    status: active
+    urls: ["/search/?q=bread&page=2", "/search/?q=bread&page=x"]
+    sources: [bakerydemo/search/views.py, bakerydemo/templates/search/search_results.html]
+    types: [FUNC]
+
+  # ── CONTACT ──────────────────────────────────────────
+  - id: F-CONTACT-001
+    title: 문의 폼 표시 — 폼 필드들과 보내기 버튼
+    domain: CONTACT
+    status: active
+    urls: [/contact-us/]
+    sources: [bakerydemo/base/models.py, bakerydemo/templates/base/form_page.html]
+    types: [FUNC]
+  - id: F-CONTACT-002
+    title: 문의 보내기 — 올바른 입력이면 감사 페이지가 나오고, 제출 기록이 남고, 메일이 나간다
+    domain: CONTACT
+    status: active
+    urls: [/contact-us/]
+    sources: [bakerydemo/base/models.py, bakerydemo/templates/base/form_page_landing.html, bakerydemo/settings/*.py]
+    types: [FUNC, INT]
+    note: dev 설정은 메일을 콘솔로 낸다. 테스트는 Django의 테스트 메일함(outbox)으로 본다
+  - id: F-CONTACT-003
+    title: 문의 보내기 실패 — 필수값 빠짐·형식 오류면 같은 폼에 오류 표시, 기록 없음
+    domain: CONTACT
+    status: active
+    urls: [/contact-us/]
+    sources: [bakerydemo/base/models.py, bakerydemo/templates/base/form_page.html]
+    types: [FUNC]
+
+  # ── ERROR ────────────────────────────────────────────
+  - id: F-ERROR-001
+    title: 없는 주소 — 404 상태와 사이트 디자인의 404 화면
+    domain: ERROR
+    status: active
+    urls: [/no-such-page/]
+    sources: [bakerydemo/templates/404.html, bakerydemo/urls.py]
+    types: [FUNC]
+
+  # ── SEO ──────────────────────────────────────────────
+  - id: F-SEO-001
+    title: sitemap.xml — live 페이지 주소 목록
+    domain: SEO
+    status: active
+    urls: [/sitemap.xml]
+    sources: [bakerydemo/urls.py, bakerydemo/settings/base.py]
+    types: [FUNC]
+  - id: F-SEO-002
+    title: favicon.ico — 빵 아이콘으로 되돌림(개발 설정)
+    domain: SEO
+    status: active
+    urls: [/favicon.ico]
+    sources: [bakerydemo/urls.py]
+    types: [FUNC]
+
+  # ── API ──────────────────────────────────────────────
+  - id: F-API-001
+    title: 페이지 목록 API — /api/v2/pages/ 의 meta.total_count, items 구조, 기본 필드
+    domain: API
+    status: active
+    urls: [/api/v2/pages/]
+    sources: [bakerydemo/api.py, bakerydemo/urls.py, bakerydemo/settings/base.py, bakerydemo/*/models.py]
+    types: [INT]
+  - id: F-API-002
+    title: 페이지 상세 API — /api/v2/pages/{id}/ 의 필드와 값
+    domain: API
+    status: active
+    urls: ["/api/v2/pages/{id}/"]
+    sources: [bakerydemo/api.py, bakerydemo/*/models.py]
+    types: [INT]
+  - id: F-API-003
+    title: 페이지 API 질의 — type, fields, child_of, search, order, limit·offset 와 잘못된 질의의 400 응답
+    domain: API
+    status: active
+    urls: ["/api/v2/pages/?type=breads.BreadPage", "/api/v2/pages/?fields=*"]
+    sources: [bakerydemo/api.py, bakerydemo/*/models.py]
+    types: [INT]
+  - id: F-API-004
+    title: 그림 API — /api/v2/images/ 목록·상세
+    domain: API
+    status: active
+    urls: [/api/v2/images/, "/api/v2/images/{id}/"]
+    sources: [bakerydemo/api.py]
+    types: [INT]
+  - id: F-API-005
+    title: 문서 API — /api/v2/documents/ 목록 (기본 데이터 0건)
+    domain: API
+    status: active
+    urls: [/api/v2/documents/]
+    sources: [bakerydemo/api.py]
+    types: [INT]
+
+  # ── DATA ─────────────────────────────────────────────
+  - id: F-DATA-001
+    title: 페이지 데이터 보존 — 페이지 수(31)와 종류별 수, 트리 경로
+    domain: DATA
+    status: active
+    urls: []
+    sources: [bakerydemo/*/migrations/*.py, bakerydemo/*/models.py]
+    types: [INT]
+  - id: F-DATA-002
+    title: 그림·문서 데이터 보존 — 그림 수(37), 문서 수(0), 그림 파일 열림
+    domain: DATA
+    status: active
+    urls: []
+    sources: [bakerydemo/*/migrations/*.py, bakerydemo/settings/base.py]
+    types: [INT]

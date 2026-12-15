@@ -1,0 +1,8 @@
+# 테스트 도구 (앱 의존성과 섞지 않는다). 레거시 .venv와 목표 .venv-target 양쪽에 같은 판을 설치한다.
+# 설치: py ..\setup\kituv.py pip install -p .venv -r requirements\test.txt -c ..\setup\lock-2022.txt
+#   -c(제약)로 앱 패키지 판이 바뀌지 않게 막는다.
+pytest==9.2.0
+pytest-django==4.14.0
+pytest-playwright==0.10.0
+playwright==1.65.3
+pyyaml==6.0.4
