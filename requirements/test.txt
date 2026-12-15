@@ -6,3 +6,4 @@ pytest-django==4.14.0
 pytest-playwright==0.10.0
 playwright==1.65.3
 pyyaml==6.0.4
+time-machine==3.5.1
